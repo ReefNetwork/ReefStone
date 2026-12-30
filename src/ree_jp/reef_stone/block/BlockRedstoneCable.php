@@ -28,9 +28,9 @@ class BlockRedstoneCable extends ReefdStoneOpaque implements IRedstoneComponent,
         $this->onRedstoneUpdate();
     }
 
-    public function onBreak(Item $item, ?Player $player = null): bool
+    public function onBreak(Item $item, ?Player $player = null, array &$returnedItems = []): bool
     {
-        $bool = parent::onBreak($item, $player);
+        $bool = parent::onBreak($item, $player, $returnedItems);
         // 一回ケーブルコネクションを壊して再生成する
         CableSignalManager::$instance->removeConnection($this->getPosition());
         BlockUpdateHelper::updateAroundRedstone($this);
@@ -74,7 +74,7 @@ class BlockRedstoneCable extends ReefdStoneOpaque implements IRedstoneComponent,
             $block = $this->getSide($face);
             if (!$block instanceof BlockRedstoneCable) continue;
 
-            if ($block->idInfo->getBlockId() !== $this->idInfo->getBlockId()) {
+            if ($block->idInfo->getBlockTypeId() !== $this->idInfo->getBlockTypeId()) {
                 if (!$block instanceof BlockRedstoneCableBind && !$this instanceof BlockRedstoneCableBind) continue;
             }
 

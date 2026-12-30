@@ -8,7 +8,8 @@ use customiesdevs\customies\block\Model;
 use customiesdevs\customies\item\CreativeInventoryInfo;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
-use pocketmine\math\Vector3;
+use pocketmine\block\BlockTypeIds;
+use pocketmine\block\BlockTypeInfo;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 use ree_jp\reef_stone\block\BlockRedstoneCable;
@@ -40,70 +41,50 @@ class ReefStonePlugin extends PluginBase
 
         $creativeInfo = new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_ITEMS, CreativeInventoryInfo::NONE);
 
-        $origin = new Vector3(-8, 0, -8);
-        $vec16 = new Vector3(16, 16, 16);
-
         foreach ([
-                     new CustomiesBlock("白色のレッドストーンケーブル", "reefd_stone:redstone_cable_white", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_white")),
-                     new CustomiesBlock("オレンジ色のレッドストーンケーブル", "reefd_stone:redstone_cable_orange", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_orange")),
-                     new CustomiesBlock("青紫色のレッドストーンケーブル", "reefd_stone:redstone_cable_magenta", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_magenta")),
-                     new CustomiesBlock("空色のレッドストーンケーブル", "reefd_stone:redstone_cable_light_blue", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_light_blue")),
-                     new CustomiesBlock("黄色のレッドストーンケーブル", "reefd_stone:redstone_cable_yellow", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_yellow")),
-                     new CustomiesBlock("黄緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_lime", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_lime")),
-                     new CustomiesBlock("ピンクのレッドストーンケーブル", "reefd_stone:redstone_cable_pink", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_pink")),
-                     new CustomiesBlock("灰色のレッドストーンケーブル", "reefd_stone:redstone_cable_gray", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_gray")),
-                     new CustomiesBlock("薄灰色のレッドストーンケーブル", "reefd_stone:redstone_cable_light_gray", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_light_gray")),
-                     new CustomiesBlock("青緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_cyan", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_cyan")),
-                     new CustomiesBlock("紫色のレッドストーンケーブル", "reefd_stone:redstone_cable_purple", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_purple")),
-                     new CustomiesBlock("青色のレッドストーンケーブル", "reefd_stone:redstone_cable_blue", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_blue")),
-                     new CustomiesBlock("茶色のレッドストーンケーブル", "reefd_stone:redstone_cable_brown", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_brown")),
-                     new CustomiesBlock("緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_green", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_green")),
-                     new CustomiesBlock("赤色のレッドストーンケーブル", "reefd_stone:redstone_cable_red", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_red")),
-                     new CustomiesBlock("黒色のレッドストーンケーブル", "reefd_stone:redstone_cable_black", BlockRedstoneCable::class,
-                         $this->normalModel("redstone_cable_black")),
+                     new CustomiesBlock("白色のレッドストーンケーブル", "reefd_stone:redstone_cable_white", BlockRedstoneCable::class, "redstone_cable_white"),
+                     new CustomiesBlock("オレンジ色のレッドストーンケーブル", "reefd_stone:redstone_cable_orange", BlockRedstoneCable::class, "redstone_cable_orange"),
+                     new CustomiesBlock("青紫色のレッドストーンケーブル", "reefd_stone:redstone_cable_magenta", BlockRedstoneCable::class, "redstone_cable_magenta"),
+                     new CustomiesBlock("空色のレッドストーンケーブル", "reefd_stone:redstone_cable_light_blue", BlockRedstoneCable::class, "redstone_cable_light_blue"),
+                     new CustomiesBlock("黄色のレッドストーンケーブル", "reefd_stone:redstone_cable_yellow", BlockRedstoneCable::class, "redstone_cable_yellow"),
+                     new CustomiesBlock("黄緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_lime", BlockRedstoneCable::class, "redstone_cable_lime"),
+                     new CustomiesBlock("ピンクのレッドストーンケーブル", "reefd_stone:redstone_cable_pink", BlockRedstoneCable::class, "redstone_cable_pink"),
+                     new CustomiesBlock("灰色のレッドストーンケーブル", "reefd_stone:redstone_cable_gray", BlockRedstoneCable::class, "redstone_cable_gray"),
+                     new CustomiesBlock("薄灰色のレッドストーンケーブル", "reefd_stone:redstone_cable_light_gray", BlockRedstoneCable::class, "redstone_cable_light_gray"),
+                     new CustomiesBlock("青緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_cyan", BlockRedstoneCable::class, "redstone_cable_cyan"),
+                     new CustomiesBlock("紫色のレッドストーンケーブル", "reefd_stone:redstone_cable_purple", BlockRedstoneCable::class, "redstone_cable_purple"),
+                     new CustomiesBlock("青色のレッドストーンケーブル", "reefd_stone:redstone_cable_blue", BlockRedstoneCable::class, "redstone_cable_blue"),
+                     new CustomiesBlock("茶色のレッドストーンケーブル", "reefd_stone:redstone_cable_brown", BlockRedstoneCable::class, "redstone_cable_brown"),
+                     new CustomiesBlock("緑色のレッドストーンケーブル", "reefd_stone:redstone_cable_green", BlockRedstoneCable::class, "redstone_cable_green"),
+                     new CustomiesBlock("赤色のレッドストーンケーブル", "reefd_stone:redstone_cable_red", BlockRedstoneCable::class, "redstone_cable_red"),
+                     new CustomiesBlock("黒色のレッドストーンケーブル", "reefd_stone:redstone_cable_black", BlockRedstoneCable::class, "redstone_cable_black"),
 
-                     new CustomiesBlock("レッドストーン無線送信機", "reefd_stone:redstone_wireless_send", BlockRedstoneWirelessSend::class,
-                         $this->normalModel("redstone_wireless_send")),
-                     new CustomiesBlock("レッドストーン無線受信機", "reefd_stone:redstone_wireless_receive", BlockRedstoneWirelessReceive::class,
-                         $this->normalModel("redstone_wireless_receive")),
+                     new CustomiesBlock("レッドストーン無線送信機", "reefd_stone:redstone_wireless_send", BlockRedstoneWirelessSend::class, "redstone_wireless_send"),
+                     new CustomiesBlock("レッドストーン無線受信機", "reefd_stone:redstone_wireless_receive", BlockRedstoneWirelessReceive::class, "redstone_wireless_receive"),
 
-                     new CustomiesBlock("レッドストーンケーブル結合機", "reefd_stone:redstone_cable_bind", BlockRedstoneCableBind::class,
-                         $this->normalModel("redstone_cable_bind")),
+                     new CustomiesBlock("レッドストーンケーブル結合機", "reefd_stone:redstone_cable_bind", BlockRedstoneCableBind::class, "redstone_cable_bind"),
 
                      new CustomiesBlock("白色の直進レッドストーンケーブル", "reefd_stone:redstone_cable_straight_white", BlockRedstoneCableStraight::class,
-                         new Model([new Material(Material::TARGET_ALL, "redstone_cable_straight_white", Material::RENDER_METHOD_ALPHA_TEST),
+                         "redstone_cable_straight_white",
+                         [new Material(Material::TARGET_ALL, "redstone_cable_straight_white", Material::RENDER_METHOD_ALPHA_TEST),
                              new Material(Material::TARGET_NORTH, "redstone_cable_white", Material::RENDER_METHOD_ALPHA_TEST),
                              new Material(Material::TARGET_SOUTH, "redstone_cable_white", Material::RENDER_METHOD_ALPHA_TEST),
                              new Material(Material::TARGET_EAST, "redstone_cable_straight_white_east", Material::RENDER_METHOD_ALPHA_TEST),
-                             new Material(Material::TARGET_WEST, "redstone_cable_straight_white_west", Material::RENDER_METHOD_ALPHA_TEST)],
-                             "geometry.block", $origin, $vec16)),
+                             new Material(Material::TARGET_WEST, "redstone_cable_straight_white_west", Material::RENDER_METHOD_ALPHA_TEST)]),
                  ] as $customies) {
             $class = $customies->class;
             $name = $customies->name;
-            CustomiesBlockFactory::getInstance()->registerBlock(fn(int $id) => new $class(new BlockIdentifier($id, 0),
-                $name, BlockBreakInfo::instant()), $customies->identifier, $customies->model, $creativeInfo);
+            $texture = $customies->texture;
+            $materials = $customies->materials;
+            $id = BlockTypeIds::newId();
+            $model = new Model(count($materials) > 0 ? $materials : [new Material(Material::TARGET_ALL, $texture, Material::RENDER_METHOD_ALPHA_TEST)]);
+            CustomiesBlockFactory::getInstance()->registerBlock(
+                static fn() => new $class(new BlockIdentifier($id), $name, new BlockTypeInfo(BlockBreakInfo::instant()), $texture, $materials),
+                $customies->identifier,
+                $model,
+                $creativeInfo
+            );
         }
-    }
-
-    private function normalModel(string $texture): Model
-    {
-        return new Model([new Material(Material::TARGET_ALL, $texture, Material::RENDER_METHOD_ALPHA_TEST)],
-            "geometry.block", new Vector3(-8, 0, -8), new Vector3(16, 16, 16));
     }
 
 
@@ -128,7 +109,10 @@ class ReefStonePlugin extends PluginBase
 
 class CustomiesBlock
 {
-    public function __construct(public string $name, public string $identifier, public string $class, public ?Model $model = null)
+    /**
+     * @param Material[] $materials per-face textures; empty means use a single $texture for all faces
+     */
+    public function __construct(public string $name, public string $identifier, public string $class, public string $texture, public array $materials = [])
     {
     }
 }

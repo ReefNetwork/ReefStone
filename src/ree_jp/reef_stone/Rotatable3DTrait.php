@@ -6,6 +6,8 @@ use customiesdevs\customies\block\permutations\BlockProperty;
 use customiesdevs\customies\block\permutations\Permutation;
 use customiesdevs\customies\block\permutations\Permutations;
 use pocketmine\block\Block;
+use pocketmine\data\bedrock\block\convert\BlockStateReader;
+use pocketmine\data\bedrock\block\convert\BlockStateWriter;
 use pocketmine\item\Item;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
@@ -34,32 +36,32 @@ trait Rotatable3DTrait
     {
         return [
             (new Permutation("q.block_property('customies:rotation') == 0"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", -90)
                     ->setFloat("y", 0)
                     ->setFloat("z", 0)),
             (new Permutation("q.block_property('customies:rotation') == 1"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", 90)
                     ->setFloat("y", 0)
                     ->setFloat("z", 0)),
             (new Permutation("q.block_property('customies:rotation') == 2"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", 0)
                     ->setFloat("y", 0)
                     ->setFloat("z", 0)),
             (new Permutation("q.block_property('customies:rotation') == 3"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", 0)
                     ->setFloat("y", 180)
                     ->setFloat("z", 0)),
             (new Permutation("q.block_property('customies:rotation') == 4"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", 0)
                     ->setFloat("y", 90)
                     ->setFloat("z", 0)),
             (new Permutation("q.block_property('customies:rotation') == 5"))
-                ->withComponent("minecraft:transformation", CompoundTag::create()
+                ->withComponent("minecraft:rotation", CompoundTag::create()
                     ->setFloat("x", 0)
                     ->setFloat("y", 270)
                     ->setFloat("z", 0)),
@@ -105,5 +107,15 @@ trait Rotatable3DTrait
     protected function writeStateToMeta(): int
     {
         return Permutations::toMeta($this);
+    }
+
+    public function serializeState(BlockStateWriter $out): void
+    {
+        $out->writeInt("customies:rotation", $this->facing);
+    }
+
+    public function deserializeState(BlockStateReader $in): void
+    {
+        $this->facing = $in->readInt("customies:rotation");
     }
 }
