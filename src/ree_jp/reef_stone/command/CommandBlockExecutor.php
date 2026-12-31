@@ -6,6 +6,8 @@ use pocketmine\command\utils\CommandStringHelper;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
 use pocketmine\Server;
+use ree_jp\reef_stone\block\CommandBlock;
+use ree_jp\reef_stone\block\tile\CommandBlockTile;
 use function array_map;
 use function count;
 use function implode;
