@@ -10,8 +10,11 @@ use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\block\BlockTypeInfo;
+use pocketmine\data\bedrock\block\BlockStateData;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
+use pocketmine\world\format\io\GlobalBlockStateHandlers;
+use ree_jp\reef_stone\registry\CommandBlockRegistrar;
 use ree_jp\reef_stone\block\BlockRedstoneCable;
 use ree_jp\reef_stone\block\BlockRedstoneCableBind;
 use ree_jp\reef_stone\block\BlockRedstoneCableStraight;
@@ -40,6 +43,7 @@ class ReefStonePlugin extends PluginBase
         WirelessStore::init($this->getDataFolder() . "wireless_block.json");
 
         $creativeInfo = new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_ITEMS, CreativeInventoryInfo::NONE);
+        $legacyIdentifiers = [];
 
         foreach ([
                      new CustomiesBlock("白色のレッドストーンケーブル", "reefd_stone:redstone_cable_white", BlockRedstoneCable::class, "redstone_cable_white"),
@@ -84,8 +88,32 @@ class ReefStonePlugin extends PluginBase
                 $model,
                 $creativeInfo
             );
+            $legacyIdentifiers[] = $customies->identifier;
         }
+
+        // 旧バージョン（PMMP 4.x の Customies）で保存されたチャンクは
+        // {"name": "<identifier>", "oldid": N, "val": meta} の形式で書かれている。
+        // そのまま読むと "Unknown legacy block string ID" になり unknown に置換されるため、
+        // 自分自身のブロック名について legacy 名 -> 現行 state の対応を登録しておく。
+        $legacyUpgrader = GlobalBlockStateHandlers::getUpgrader()->getBlockIdMetaUpgrader();
+        foreach ($legacyIdentifiers as $legacyIdentifier) {
+            try {
+                $legacyUpgrader->addIdMetaToStateMapping(
+                    $legacyIdentifier,
+                    0,
+                    BlockStateData::current($legacyIdentifier, [])
+                );
+            } catch (\InvalidArgumentException) {
+                // 既に登録済み（他プラグインや二重ロード）なら何もしない
+            }
+        }
+
+        // このフォークには CommandBlock のブロック実装が無いため、旧ワールドに残っている
+        // minecraft:command_block は読み込み時に "Unknown block ID" エラーになる。
+        // 自前のコマンドブロック（バニラ名で登録）で受け止める。
+        CommandBlockRegistrar::register();
     }
+
 
 
     static function coolTime(string $xuid): bool

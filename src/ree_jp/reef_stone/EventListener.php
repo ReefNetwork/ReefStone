@@ -3,6 +3,7 @@
 namespace ree_jp\reef_stone;
 
 use pocketmine\event\Listener;
+use ree_jp\reef_stone\block\CommandBlock;
 use ree_jp\reef_stone\block\ReefdStoneOpaque;
 use tedo0627\redstonecircuit\event\BlockPistonExtendEvent;
 use tedo0627\redstonecircuit\event\BlockPistonRetractEvent;
@@ -40,7 +41,7 @@ class EventListener implements Listener
     private function onPiston(BlockPistonExtendEvent|BlockPistonRetractEvent $ev): void
     {
         foreach ($ev->getMoveBlocks() as $bl) {
-            if ($bl instanceof ReefdStoneOpaque) {
+            if ($bl instanceof ReefdStoneOpaque || $bl instanceof CommandBlock) {
                 $ev->cancel();
                 return;
             }
